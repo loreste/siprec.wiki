@@ -11,6 +11,7 @@
 - **Enterprise compliance** with GDPR, PCI DSS, and lawful intercept support
 - **Cloud storage** to S3, GCS, and Azure Blob
 - **Circuit breaker isolation** for all external integrations
+- **Clustering** with leader election, RTP state replication, stream migration, and split-brain detection
 
 ## Wiki Pages
 
@@ -19,6 +20,7 @@
 | [Getting Started](Getting-Started) | Installation, Docker, and first run |
 | [Configuration](Configuration) | Full configuration reference |
 | [API Reference](API-Reference) | HTTP API endpoints |
+| [Clustering](Clustering) | Horizontal scaling, leader election, stream migration |
 | [STT Providers](STT-Providers) | Speech-to-text provider setup |
 | [Audio Pipeline](Audio-Pipeline) | Codecs, formats, and audio processing |
 | [Deployment](Deployment) | Docker, clustering, and production setup |

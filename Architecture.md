@@ -112,7 +112,8 @@ Circuit breaker states: **Closed** (normal) → **Open** (failing, fast-fail) �
 
 - **AMQP failures cannot block SIP/RTP** - Non-blocking publish queue (5,000 buffer), 32-worker async pool
 - **STT failures cannot block recording** - Separate goroutine with buffered pipe, panic recovery
-- **Both subsystems initialize in goroutines** - Server starts even if AMQP or STT are unavailable
+- **Cluster operations cannot block RTP** - Registration, unregistration, and tracing run in goroutines
+- **All subsystems initialize independently** - Server starts even if AMQP, STT, or Redis are unavailable
 
 ### Concurrency Model
 
@@ -121,6 +122,19 @@ Circuit breaker states: **Closed** (normal) → **Open** (failing, fast-fail) �
 - sync.Pool for message objects (reduced GC pressure)
 - Worker pool pattern for AMQP publishing
 - Buffered pipe pattern to decouple RTP from STT
+- Redis pub/sub for cluster event propagation
+
+### Cluster Integration Points
+
+The cluster module is wired into the call lifecycle at three points:
+
+1. **SIP INVITE** — RTP stream state is registered in Redis; distributed trace is started
+2. **Active call** — Background sync loop refreshes stream state every 30 seconds
+3. **Call teardown** — Stream state is unregistered; trace span is completed
+
+On graceful shutdown, active streams are migrated to a peer node before the orchestrator stops.
+
+See [Clustering](Clustering) for full details.
 
 ## Vendor Integration
 

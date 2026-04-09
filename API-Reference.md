@@ -70,6 +70,50 @@ Authentication-exempt endpoints: `/health`, `/metrics`, `/liveness`, `/readiness
 | GET | `/api/stt/metrics` | STT-specific metrics |
 | POST | `/api/stt/queue/purge` | Purge the STT queue |
 
+## Cluster Administration
+
+These endpoints are only available when clustering is enabled. Returns 503 if clustering is disabled.
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/cluster/status` | Full cluster status (node ID, leader, components) |
+| GET | `/api/cluster/nodes` | List all registered cluster nodes |
+| GET | `/api/cluster/health` | Cluster health (leader, quorum, fencing status) |
+| POST | `/api/cluster/drain` | Gracefully migrate all streams off this node |
+| GET | `/api/cluster/migrations` | List pending stream migrations |
+| POST | `/api/cluster/migrations` | Initiate a stream migration |
+| GET | `/api/cluster/split-brain` | Split-brain detection status |
+| POST | `/api/cluster/split-brain/check` | Force an immediate quorum check |
+| GET | `/api/cluster/traces` | Query distributed traces |
+| GET | `/api/cluster/rtp-states` | List replicated RTP stream states |
+
+**Drain request body (optional):**
+
+```json
+{
+  "target_node_id": "node-2"
+}
+```
+
+If `target_node_id` is omitted, the server auto-selects a peer node.
+
+**Migration request body:**
+
+```json
+{
+  "call_uuid": "call-id-to-migrate",
+  "target_node_id": "node-2"
+}
+```
+
+**Trace query parameters:**
+- `?id=<trace_id>` — get all spans for a trace
+- `?call=<call_uuid>` — get traces for a call
+- No parameters — returns tracer statistics
+
+**RTP state query parameters:**
+- `?node=<node_id>` — filter by node (default: local node)
+
 ## Compliance (GDPR)
 
 | Method | Endpoint | Description |

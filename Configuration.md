@@ -159,6 +159,39 @@ Redis is used as the cluster backend with support for standalone, sentinel, and 
 | `tracing.enabled` | `TRACING_ENABLED` | Enable OpenTelemetry |
 | `tracing.endpoint` | `OTEL_EXPORTER_ENDPOINT` | OTLP endpoint |
 
+## Cluster
+
+See [Clustering](Clustering) for a full guide. Key settings:
+
+| Field | Env Variable | Default | Description |
+|-------|-------------|---------|-------------|
+| `cluster.enabled` | `CLUSTER_ENABLED` | `false` | Enable clustering |
+| `cluster.node_id` | `NODE_ID` | `node-1` | Unique node identifier |
+| `cluster.heartbeat_interval` | `CLUSTER_HEARTBEAT` | `5s` | Heartbeat interval |
+| `cluster.node_ttl` | `CLUSTER_NODE_TTL` | `15s` | Node expiry TTL |
+| `cluster.leader_election_enabled` | `LEADER_ELECTION` | `true` | Enable leader election |
+| `cluster.rtp_state_replication` | `RTP_STATE_REPLICATION` | `true` | Replicate RTP state |
+| `cluster.stream_migration` | `STREAM_MIGRATION` | `true` | Enable stream migration |
+| `cluster.distributed_rate_limiting` | `DISTRIBUTED_RATE_LIMITING` | `true` | Cluster-wide rate limits |
+| `cluster.distributed_tracing` | `DISTRIBUTED_TRACING` | `true` | Cross-node tracing |
+
+**Redis:**
+
+| Field | Env Variable | Default | Description |
+|-------|-------------|---------|-------------|
+| `cluster.redis.mode` | `REDIS_MODE` | `standalone` | standalone, sentinel, cluster |
+| `cluster.redis.address` | `REDIS_ADDRESS` | `localhost:6379` | Redis address |
+| `cluster.redis.password` | `REDIS_PASSWORD` | | Redis password |
+
+**Split-Brain Detection:**
+
+| Field | Default | Description |
+|-------|---------|-------------|
+| `cluster.split_brain_detection.enabled` | `false` | Enable partition detection |
+| `cluster.split_brain_detection.min_quorum` | `2` | Minimum nodes for quorum |
+| `cluster.split_brain_detection.partition_action` | `readonly` | Action on partition |
+| `cluster.split_brain_detection.enable_fencing` | `true` | Fence partitioned nodes |
+
 ## Hot Reload
 
 Configuration can be reloaded at runtime without restarting:
